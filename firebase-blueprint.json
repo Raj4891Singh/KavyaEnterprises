@@ -1,0 +1,384 @@
+{
+  "entities": {
+    "User": {
+      "title": "Customer & Business User",
+      "description": "Registered storefront user and B2B wholesale account profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "businessName": { "type": "string", "maxLength": 160 },
+        "city": { "type": "string", "maxLength": 80 },
+        "address": { "type": "string", "maxLength": 300 },
+        "gstNumber": { "type": "string", "maxLength": 32 },
+        "businessType": { "type": "string", "maxLength": 64 },
+        "role": { "type": "string", "enum": ["customer", "wholesale"] },
+        "wholesaleStatus": { "type": "string", "enum": ["none", "pending", "approved", "rejected"] },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended"] },
+        "customerGroup": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "wholesaleStatus", "accountStatus", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Product Category",
+      "description": "Mobile accessory product category displayed in storefront navigation and grid.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 100, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "maxLength": 300 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "subcategories": { "type": "array", "description": "Up to 15 subcategory names" },
+        "displayOrder": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "slug", "displayOrder", "isActive", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Wholesale Product",
+      "description": "B2B mobile accessory SKU with configurable pricing visibility and attributes.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 180, "pattern": "^[a-z0-9\\-]+$" },
+        "sku": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "subcategory": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "mainImage": { "type": "string", "maxLength": 1000 },
+        "images": { "type": "array", "description": "Up to 10 product image URLs" },
+        "availableColors": { "type": "array", "description": "Up to 20 color names" },
+        "compatibleModels": { "type": "array", "description": "Up to 40 compatible phone/tablet models" },
+        "specifications": { "type": "object", "description": "Key-value product attributes" },
+        "wholesalePrice": { "type": "number" },
+        "groupPrices": { "type": "object", "description": "Optional customer-group price overrides" },
+        "priceVisibility": { "type": "string", "enum": ["inherit", "public", "login_required", "approved_wholesale", "request_only"] },
+        "moq": { "type": "number" },
+        "stockQuantity": { "type": "number" },
+        "lowStockThreshold": { "type": "number" },
+        "availabilityStatus": { "type": "string", "enum": ["in_stock", "low_stock", "out_of_stock", "made_to_order"] },
+        "isFeatured": { "type": "boolean" },
+        "isTrending": { "type": "boolean" },
+        "isNewArrival": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "enquiryCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "slug", "sku", "categoryId", "categoryName", "priceVisibility", "moq", "stockQuantity", "availabilityStatus", "published", "createdAt", "updatedAt"]
+    },
+    "Enquiry": {
+      "title": "Wholesale Enquiry",
+      "description": "Bulk B2B quotation or product enquiry submitted by a buyer.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "enquiryNumber": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "source": { "type": "string", "enum": ["homepage_form", "enquiry_cart", "product_page"] },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "mobileNumber": { "type": "string", "minLength": 7, "maxLength": 24 },
+        "businessName": { "type": "string", "maxLength": 160 },
+        "city": { "type": "string", "maxLength": 80 },
+        "category": { "type": "string", "maxLength": 80 },
+        "approximateQuantity": { "type": "string", "maxLength": 80 },
+        "preferredContact": { "type": "string", "enum": ["WhatsApp", "Phone Call", "Email"] },
+        "message": { "type": "string", "maxLength": 2000 },
+        "items": { "type": "array", "description": "Up to 50 requested product items" },
+        "quotedTotal": { "type": "number" },
+        "status": { "type": "string", "enum": ["New", "Contacted", "Quotation Sent", "Negotiation", "Converted", "Closed"] },
+        "internalNotes": { "type": "string", "maxLength": 2000 },
+        "convertedOrderId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "enquiryNumber", "source", "fullName", "mobileNumber", "status", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Wholesale Order",
+      "description": "B2B wholesale order request or admin-confirmed order.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderNumber": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "businessName": { "type": "string", "maxLength": 160 },
+        "mobileNumber": { "type": "string", "minLength": 7, "maxLength": 24 },
+        "city": { "type": "string", "maxLength": 80 },
+        "shippingAddress": { "type": "string", "maxLength": 400 },
+        "items": { "type": "array", "description": "Up to 50 order line items" },
+        "couponCode": { "type": "string", "maxLength": 40 },
+        "discountAmount": { "type": "number" },
+        "estimatedTotal": { "type": "number" },
+        "confirmedTotal": { "type": "number" },
+        "status": { "type": "string", "enum": ["New Request", "Pending Confirmation", "Quotation Sent", "Confirmed", "Processing", "Dispatched", "Delivered", "Cancelled"] },
+        "stockDeducted": { "type": "boolean" },
+        "trackingNumber": { "type": "string", "maxLength": 120 },
+        "courierName": { "type": "string", "maxLength": 120 },
+        "customerNotes": { "type": "string", "maxLength": 1000 },
+        "internalNotes": { "type": "string", "maxLength": 2000 },
+        "sourceEnquiryId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderNumber", "userId", "customerName", "mobileNumber", "items", "status", "stockDeducted", "createdAt", "updatedAt"]
+    },
+    "InventoryRecord": {
+      "title": "Inventory Record",
+      "description": "Admin warehouse stock control record for a product SKU.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sku": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "currentStock": { "type": "number" },
+        "lowStockThreshold": { "type": "number" },
+        "warehouseBin": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "sku", "productName", "currentStock", "lowStockThreshold", "updatedAt"]
+    },
+    "StockMovement": {
+      "title": "Stock Movement",
+      "description": "Immutable stock ledger entry recording adjustments and confirmed order deductions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sku": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "changeType": { "type": "string", "enum": ["restock", "adjustment", "order_confirmed", "order_cancelled", "initial"] },
+        "quantityDelta": { "type": "number" },
+        "previousStock": { "type": "number" },
+        "newStock": { "type": "number" },
+        "reason": { "type": "string", "maxLength": 300 },
+        "referenceId": { "type": "string", "maxLength": 128 },
+        "performedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "productId", "sku", "changeType", "quantityDelta", "previousStock", "newStock", "performedBy", "createdAt"]
+    },
+    "WishlistItem": {
+      "title": "Wishlist Item",
+      "description": "Saved wholesale product linked to an authenticated customer.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 200, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "productId", "createdAt"]
+    },
+    "Coupon": {
+      "title": "Wholesale Coupon & Offer",
+      "description": "Configurable wholesale discount coupon or category offer.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 300 },
+        "discountType": { "type": "string", "enum": ["percentage", "fixed"] },
+        "discountValue": { "type": "number" },
+        "minOrderAmount": { "type": "number" },
+        "minQuantity": { "type": "number" },
+        "categoryId": { "type": "string", "maxLength": 128 },
+        "wholesaleOnly": { "type": "boolean" },
+        "expiresAt": { "type": "string", "maxLength": 40 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "code", "title", "discountType", "discountValue", "isActive", "createdAt", "updatedAt"]
+    },
+    "Testimonial": {
+      "title": "Customer Testimonial",
+      "description": "Admin-verified B2B customer testimonial.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "role": { "type": "string", "maxLength": 80 },
+        "businessName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "city": { "type": "string", "maxLength": 80 },
+        "quote": { "type": "string", "minLength": 10, "maxLength": 800 },
+        "isApproved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorName", "businessName", "quote", "isApproved", "createdAt", "updatedAt"]
+    },
+    "HomepageContent": {
+      "title": "Homepage CMS Block",
+      "description": "Editable storefront homepage content section managed from Admin CMS.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "announcementEnabled": { "type": "boolean" },
+        "announcementText": { "type": "string", "maxLength": 240 },
+        "heroEyebrow": { "type": "string", "maxLength": 120 },
+        "heroHeading": { "type": "string", "maxLength": 180 },
+        "heroDescription": { "type": "string", "maxLength": 500 },
+        "heroPrimaryCta": { "type": "string", "maxLength": 60 },
+        "heroSecondaryCta": { "type": "string", "maxLength": 60 },
+        "heroImageUrl": { "type": "string", "maxLength": 1000 },
+        "promoBannerHeading": { "type": "string", "maxLength": 180 },
+        "promoBannerText": { "type": "string", "maxLength": 400 },
+        "promoBannerCta": { "type": "string", "maxLength": 60 },
+        "aboutHeading": { "type": "string", "maxLength": 180 },
+        "aboutBody": { "type": "string", "maxLength": 2000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "updatedAt"]
+    },
+    "Settings": {
+      "title": "Website Settings",
+      "description": "Global business, pricing visibility, SEO, and policy configuration.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "pricingMode": { "type": "string", "enum": ["public", "login_required", "approved_wholesale"] },
+        "brandName": { "type": "string", "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 200 },
+        "whatsappNumber": { "type": "string", "maxLength": 32 },
+        "phoneNumber": { "type": "string", "maxLength": 32 },
+        "address": { "type": "string", "maxLength": 400 },
+        "businessHours": { "type": "string", "maxLength": 200 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "facebookUrl": { "type": "string", "maxLength": 300 },
+        "footerDescription": { "type": "string", "maxLength": 500 },
+        "privacyPolicy": { "type": "string", "maxLength": 6000 },
+        "termsConditions": { "type": "string", "maxLength": 6000 },
+        "returnPolicy": { "type": "string", "maxLength": 6000 },
+        "shippingPolicy": { "type": "string", "maxLength": 6000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "Admin User",
+      "description": "Authorized administrator registry document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "adminRole": { "type": "string", "enum": ["super_admin", "catalog_manager", "order_manager"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "name", "adminRole", "active", "createdAt", "updatedAt"]
+    },
+    "Offer": {
+      "title": "Wholesale Trade Offer",
+      "description": "Promotional wholesale offer or bulk quantity deal managed by admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 500 },
+        "badgeText": { "type": "string", "maxLength": 40 },
+        "discountLabel": { "type": "string", "maxLength": 60 },
+        "couponCode": { "type": "string", "maxLength": 40 },
+        "minQuantity": { "type": "number" },
+        "validUntil": { "type": "string", "maxLength": 40 },
+        "wholesaleOnly": { "type": "boolean" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "isActive", "createdAt", "updatedAt"]
+    },
+    "CustomerNotification": {
+      "title": "Customer Notification",
+      "description": "Customer-facing order update, wholesale status alert, or promotional notification.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 600 },
+        "type": { "type": "string", "enum": ["order", "enquiry", "offer", "account", "general"] },
+        "referenceId": { "type": "string", "maxLength": 128 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "message", "type", "isRead", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Customer and B2B wholesale account profiles (owner or admin only)."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Storefront mobile accessory categories."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Dynamic wholesale product catalogue."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Wholesale enquiries from homepage form, product page, or enquiry cart."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Wholesale order requests and confirmed orders."
+    },
+    "/inventory/{productId}": {
+      "schema": { "$ref": "#/entities/InventoryRecord" },
+      "description": "Admin inventory thresholds and warehouse stock records."
+    },
+    "/stockMovements/{movementId}": {
+      "schema": { "$ref": "#/entities/StockMovement" },
+      "description": "Immutable stock movement audit log."
+    },
+    "/wishlists/{wishlistItemId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "Saved customer wishlist items."
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Wholesale coupons and promotional offers."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Admin-approved customer testimonials."
+    },
+    "/homepageContent/{sectionId}": {
+      "schema": { "$ref": "#/entities/HomepageContent" },
+      "description": "CMS-editable homepage content."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/Settings" },
+      "description": "Storefront configuration, pricing visibility mode, and policies."
+    },
+    "/adminUsers/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized admin accounts."
+    },
+    "/offers/{offerId}": {
+      "schema": { "$ref": "#/entities/Offer" },
+      "description": "Active wholesale trade offers displayed in the customer portal."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/CustomerNotification" },
+      "description": "Customer notifications for order updates, account approvals, and offers."
+    }
+  }
+}

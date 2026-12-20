@@ -1,0 +1,8 @@
+{
+  "name": "Kavya Enterprises – B2B Wholesale Mobile Accessories",
+  "description": "Importer and wholesaler of mobile accessories in Gaffar Market, Karol Bagh, New Delhi. Browse mobile covers, magnetic cases, leather cases, stands, and charging accessories at wholesale trade prices.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
