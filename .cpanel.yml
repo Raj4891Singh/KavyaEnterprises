@@ -1,6 +1,6 @@
+
 ---
 deployment:
   tasks:
     - export DEPLOYPATH=/home/neospheric/public_html/
-    - /bin/cp * $DEPLOYPATH
-   
+    - /bin/cp -R dist/. $DEPLOYPATH
